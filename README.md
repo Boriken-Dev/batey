@@ -19,6 +19,8 @@ The app that was called Batey is Bohío's now: [Boriken-Dev/bohio](https://githu
 - **Acts and roles** (`acts`): the application names its acts and the roles over them. A list allows or denies them to a person or a
   group; a deny wins over an allow beside it, and what nobody named is not allowed.
 - **Asking a person** (`rests`): one question at a time about somebody, and a longer rest after each no, so nobody is worn into a yes.
+- **Announcing and finding** (`near`, a feature): a program says on the local network where it listens, and hears who else does (mDNS).
+  What is heard is a place to try and proves nothing.
 - **A list that changes** (`rows`): told once and then change by change, bounded in rows and bytes on both sides.
 
 ## Installation
@@ -29,7 +31,9 @@ Nothing is published yet:
 cargo add batey --git https://github.com/Boriken-Dev/batey
 ```
 
-The crate has no Cargo features.
+| Feature | Default | What |
+| --- | --- | --- |
+| `near` | off | announcing on the local network and hearing who does, over `mdns-sd` |
 
 ## Quick start
 
@@ -113,6 +117,7 @@ assert!(told.look([Book { id: "atlas".into(), lent: true }]).is_empty());
 | Module | Purpose |
 | --- | --- |
 | `acts` | the application's acts and roles, lists that allow and deny them, and what somebody may do with a row |
+| `near` | announcing this program on the local network, and what is heard there (feature `near`) |
 | `rests` | whether a person may be asked about somebody now, and how long that one rests after a no |
 | `rows` | what to tell of a list after each look at it, and what was heard of one |
 

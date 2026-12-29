@@ -4,9 +4,10 @@ Header-file-style reference for the `batey` crate: every public item with its si
 without reading its source. It ships inside the package and is self-contained. Development documentation lives with the source at
 <https://github.com/Boriken-Dev/batey>.
 
-- Features: none. MSRV 1.89. Dependencies: `coqui-access` and `coqui-access-acl`.
-- Nothing is re-exported at the root; the modules `acts`, `rests` and `rows` are public.
-- No `unsafe` (`forbid`). No global state, no I/O, no threads, nothing logged, nothing read from the environment.
+- Features: `near` (off by default; adds `mdns-sd`). MSRV 1.89. Dependencies: `coqui-access` and `coqui-access-acl`.
+- Nothing is re-exported at the root; the modules `acts`, `near`, `rests` and `rows` are public.
+- No `unsafe` (`forbid`). No global state, nothing logged, nothing read from the environment. Only `near` does I/O: each `Announced` and each
+  `Look` has a thread and sockets of its own, which close when it is dropped.
 
 The crate knows a peer, an act and a row of a list. What the rows are, what the acts do, and the messages they cross in are the
 application's.
@@ -41,6 +42,31 @@ pub fn Allowed::and(&self, other: &Self) -> Self            // what is left when
   allow nothing then.
 - `inherited` gives the list of something inside a group: its `own` entries, and what it has from `outer`. A deny in `outer` wins over
   an allow there, and an own entry is nearer than both.
+
+## Announcing and finding (`batey::near`, feature `near`)
+
+```rust
+#[non_exhaustive] pub struct Network { pub interface: Option<String> /* None: all */, pub port: u16 /* 5353 */ }   // Default
+
+pub struct Announce { pub service: String /* "_books._tcp" */, pub name: String, pub host: String, pub at: SocketAddr,
+    pub words: BTreeMap<String, String> }
+pub fn Announce::start(&self, network: &Network) -> Result<Announced, Error>      // announced until the Announced is dropped
+
+pub fn Look::start(service: &str, network: &Network) -> Result<Look, Error>
+pub fn Look::next(&mut self, wait: Duration) -> Result<Option<Change>, Error>     // None: nothing within `wait`
+#[non_exhaustive] pub enum Change { Here(Near), Gone(String /* id */), More }     // More: past MOST, told once
+#[non_exhaustive] pub struct Near { pub id: String, pub name: String, pub port: u16, pub addresses: Vec<IpAddr>,
+    pub words: BTreeMap<String, String> }
+pub fn Near::at(&self) -> Option<SocketAddr>                                       // the address most likely to work from here
+pub const MOST: usize = 256;
+```
+
+- Everybody on the network reads what is announced, and anybody can announce anything: dial what was heard only with the key it has to
+  prove, or have a person pair with it.
+- `at` with an unspecified address (`0.0.0.0`, `[::]`) announces every address of this computer, as they change. A loopback address is
+  refused (`Error::OnlyHere`), unless one interface is named.
+- `name` and `host` are made to fit. A name somebody else has gets a number added.
+- Listening may have the system's firewall ask the person, on Windows for each new program. A phone needs the app's help for mDNS.
 
 ## Asking a person (`batey::rests`)
 
@@ -94,6 +120,7 @@ pub const fn Heard::untold(&self) -> Option<u64>             // None until the l
 | Error | When |
 | --- | --- |
 | `acts::AclError` | the acts cannot be built, or a list cannot be read |
+| `near::Error` | the service is no service, what is announced is reached from here alone, or the network cannot be used |
 | `rests::Resting` | nobody is asked now |
 | `rows::TooMuch` | the other side told more than the limits hold; nothing of that message was kept |
 
