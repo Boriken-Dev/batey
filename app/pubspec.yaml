@@ -1,0 +1,60 @@
+name: batey
+description: Terminals and screens of other machines.
+publish_to: none
+version: 0.2.0+1
+
+environment:
+  sdk: ">=3.15.0-293.0.dev <4.0.0"
+  flutter: ">=3.52.0-1.0.pre-447"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  caney:
+    git:
+      url: https://github.com/Boriken-Dev/caney.git
+      ref: c345c53062393b120520a772f7b6f2f2cc1fb020
+  desktop_view:
+    path: packages/desktop_view
+  # Its Rust code is that of the revision in ../Cargo.toml.
+  guatiao:
+    git:
+      url: https://github.com/Boriken-Dev/guatiao.git
+      path: bindings/dart/guatiao
+      ref: f5324a9ae436f891579abd9020674fe809598fc2
+  guatiao_flutter:
+    git:
+      url: https://github.com/Boriken-Dev/guatiao.git
+      path: bindings/dart/guatiao_flutter
+      ref: f5324a9ae436f891579abd9020674fe809598fc2
+  material_ui: ^1.11.1
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+# guatiao_flutter names the other two as released packages; all three are of one commit.
+dependency_overrides:
+  guatiao:
+    git:
+      url: https://github.com/Boriken-Dev/guatiao.git
+      path: bindings/dart/guatiao
+      ref: f5324a9ae436f891579abd9020674fe809598fc2
+  guatiao_intake:
+    git:
+      url: https://github.com/Boriken-Dev/guatiao.git
+      path: bindings/dart/guatiao_intake
+      ref: f5324a9ae436f891579abd9020674fe809598fc2
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/notices.json
+
+# The app ships one native file: the core with guatiao in it.
+hooks:
+  user_defines:
+    guatiao:
+      crate: ../crates/batey-native

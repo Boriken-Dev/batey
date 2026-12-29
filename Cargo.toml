@@ -1,0 +1,101 @@
+[workspace]
+resolver = "3"
+members = ["crates/batey-cli", "crates/batey-collection", "crates/batey-core", "crates/batey-native", "crates/batey-sound", "crates/batey-video", "providers/android", "providers/ipmi", "providers/proxmox", "providers/rdp", "providers/redfish", "providers/telnet", "providers/vnc"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MPL-2.0"
+repository = "https://github.com/Boriken-Dev/batey"
+publish = false
+
+[workspace.dependencies]
+batey-collection = { path = "crates/batey-collection" }
+batey-core = { path = "crates/batey-core" }
+batey-sound = { path = "crates/batey-sound" }
+batey-video = { path = "crates/batey-video" }
+# The node's client and what it speaks.
+bohio-client = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d", features = ["screen"] }
+bohio-proto = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d" }
+# What reaches a machine that has no Bohío, and what it asks the person.
+bohio-api = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d" }
+bohio-provider-mdns = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d" }
+bohio-provider-serial = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d" }
+bohio-provider-ssh = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d" }
+bohio-provider-android = { path = "providers/android" }
+bohio-provider-ipmi = { path = "providers/ipmi" }
+bohio-provider-proxmox = { path = "providers/proxmox" }
+bohio-provider-rdp = { path = "providers/rdp" }
+bohio-provider-redfish = { path = "providers/redfish" }
+bohio-provider-telnet = { path = "providers/telnet" }
+bohio-provider-vnc = { path = "providers/vnc" }
+bohio-x11 = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d" }
+# Decoders of video.
+cibucan = { git = "https://github.com/Boriken-Dev/cibucan", rev = "8d5d72275ca5afbc0ff6b0d400a380153d7d6bec" }
+cibucan-media = { git = "https://github.com/Boriken-Dev/cibucan", rev = "8d5d72275ca5afbc0ff6b0d400a380153d7d6bec" }
+cibucan-mf = { git = "https://github.com/Boriken-Dev/cibucan", rev = "8d5d72275ca5afbc0ff6b0d400a380153d7d6bec" }
+# VNC as a client.
+coqui-vnc = { version = "0.2", git = "https://github.com/Boriken-Dev/coqui-vnc", rev = "3e098ee1c5961e424254b8b0554738d17104147e" }
+# Telnet as bytes: how options are agreed on.
+coqui-telnet = { git = "https://github.com/Boriken-Dev/coqui-telnet", rev = "e1211bd0df68c51fe97128850098a74b938b64af" }
+# The console of a Dell server: its web login, and the vendor's messages around VNC.
+coqui-idrac-console = { version = "0.2", git = "https://github.com/Boriken-Dev/coqui-idrac-console", rev = "03a2ea41a47e90226bf8e357f352bf09c48e60dd" }
+# HTTPS and other encrypted connections: the system's proxy, and its trust in certificates.
+coqui-syshttp = { git = "https://github.com/Boriken-Dev/coqui-syshttp", rev = "df4f353b05d29a33a77095fbb97f27c0df2a3283", features = ["reqwest", "stream"] }
+reqwest = { version = "0.13", default-features = false }
+# How a serial line's settings are written in telnet.
+coqui-rfc2217 = { git = "https://github.com/Boriken-Dev/coqui-rfc2217", rev = "16bc39761c7607f1e3c9dbdb174f7e8b5a8b0b1c" }
+# A real node, in a test's own process.
+bohio = { git = "https://github.com/Boriken-Dev/bohio", rev = "b57c127f95871e32d733834a7222912d4253895d", default-features = false, features = ["gui", "node"] }
+# The link's proof and the ids it proves, at the revisions Bohío names, so one copy of each builds.
+cabuya = { git = "https://github.com/Boriken-Dev/cabuya", rev = "dd94f6e4d1a5c5c1a02339997c6adbf17053d391", features = ["sealed"] }
+coqui-peer = { git = "https://github.com/Boriken-Dev/coqui-peer", rev = "51447094f485bf2a715939d76c6d8c3d1cddaa9b" }
+coqui-transport = { git = "https://github.com/Boriken-Dev/coqui-transport", rev = "c8b3829786393f89f34b892d223a394d9af1e7d1", default-features = false }
+# Values and kinds: what the app calls the core through.
+guatiao = { git = "https://github.com/Boriken-Dev/guatiao", rev = "846de4a43e17be6b7e3c146279be2c799d2128c2", features = ["provider", "loader"] }
+guatiao-intake = { git = "https://github.com/Boriken-Dev/guatiao", rev = "846de4a43e17be6b7e3c146279be2c799d2128c2" }
+guatiao-serde = { git = "https://github.com/Boriken-Dev/guatiao", rev = "846de4a43e17be6b7e3c146279be2c799d2128c2", default-features = false, features = ["json"] }
+# What is kept, and the files read once: settings and an earlier version's configuration.
+coqui-db = { git = "https://github.com/Boriken-Dev/coqui-db", rev = "24b390bb873edba91b6ddb335ad8573215bf8c41", default-features = false, features = ["records", "sqlite"] }
+anycfg = { git = "https://github.com/jose-pr/anycfg-rs", rev = "bf71f7097a550037972a0651e8bd35747b8dcd11" }
+# Another tool's XML file, read as a stream: no recursion, no entities of a DTD, linear in its size.
+quick-xml = { version = "0.42", default-features = false }
+# This user's PuTTY sessions, which are in the registry.
+windows-registry = { version = "0.6", default-features = false, features = ["std"] }
+guamo = { git = "https://github.com/Boriken-Dev/guamo", rev = "4e5432eb18bda41fc4112f067b49c0620b7566b7", features = ["guatiao"] }
+# IPMI 2.0's signing and encryption, and a hash of a key shown to a person, as the RustCrypto crates give them.
+aes = { version = "0.9", default-features = false }
+cbc = { version = "0.2", default-features = false }
+hmac = { version = "0.13", default-features = false }
+sha1 = { version = "0.11", default-features = false }
+sha2 = { version = "0.11", default-features = false }
+# A machine reached with ssh, in a test's own process; the version Bohío's provider is built with.
+russh = { version = "0.65", default-features = false, features = ["ring", "rsa"] }
+russh-sftp = "4"
+# A machine with a certificate, in a test's own process.
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+# A WebSocket to such a machine, the versions the iDRAC console's crate is built with.
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+futures-util = { version = "0.3", default-features = false }
+rand = { version = "0.10", default-features = false, features = ["std", "std_rng", "thread_rng"] }
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "net", "io-util", "sync", "time"] }
+tempfile = "3"
+# The person's vaults, where a password is kept: a record holds only a reference to it.
+guacara = { git = "https://github.com/Boriken-Dev/guacara", rev = "f25ffe0dc0db35f0800b6d618f38db05f73bfbfb", features = ["config-file", "http"] }
+guacara-providers = { git = "https://github.com/Boriken-Dev/guacara", rev = "f25ffe0dc0db35f0800b6d618f38db05f73bfbfb", features = ["file", "system", "bitwarden", "remote"] }
+# Makes the vault file a test opens with a key.
+guacara-sealed = { git = "https://github.com/Boriken-Dev/guacara", rev = "f25ffe0dc0db35f0800b6d618f38db05f73bfbfb" }
+thiserror = "2"
+# The command line: its arguments, the console it takes over, and the signal that ends it.
+clap = { version = "4", features = ["derive", "env"] }
+crossterm = { version = "0.29", default-features = false, features = ["events", "windows"] }
+crossterm_winapi = "0.9"
+ctrlc = { version = "3", features = ["termination"] }
+uuid = { version = "1", default-features = false, features = ["std", "v4"] }
+tracing = { version = "0.1", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+missing_docs = "warn"

@@ -1,0 +1,26 @@
+[package]
+name = "bohio-provider-ipmi"
+description = "Bohío providers for a server's management controller: its serial console over the LAN, and the server's power, with IPMI 2.0"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+bohio-api.workspace = true
+aes.workspace = true
+cbc.workspace = true
+hmac.workspace = true
+rand.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+bohio-api = { workspace = true, features = ["testing"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
