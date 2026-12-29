@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `acts`: an application's acts and roles, lists that allow and deny them, and what somebody may do with one row.
+- `rests`: whether a person may be asked about somebody now, with a longer rest after each no.
+- `rows`: a list told once and then change by change, bounded in rows and bytes on both sides.
+
 ### Removed
 
 - The app. It is called Bohío now and is in [Boriken-Dev/bohio](https://github.com/Boriken-Dev/bohio), under `app/`. No version of
