@@ -1,4 +1,4 @@
-# Nothing that begins with a dot at the root is tracked but these.
+# Dotfiles are opt-in.
 /.*
 !/.gitignore
 !/.gitattributes
@@ -10,18 +10,13 @@ CLAUDE*
 .claude
 *.local.*
 
-# Built
+# Rust. A library does not commit its lockfile.
 /target/
-build/
-.dart_tool/
-.flutter-plugins-dependencies
-**/flutter/ephemeral/
-**/*.rs.bk
-__pycache__/
+/Cargo.lock
 
-# Editors and systems
-.idea/
-.vscode/
-*.iml
-.DS_Store
-Thumbs.db
+# Dart and Node.
+.dart_tool/
+pubspec.lock
+node_modules/
+
+/site/

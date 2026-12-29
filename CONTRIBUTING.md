@@ -1,4 +1,4 @@
-# Contributing to Batey
+# Contributing to batey
 
 ## Licence
 
@@ -15,13 +15,11 @@ keep the copyright in everything you write.
 
 ```sh
 cargo fmt --all --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cd app
-dart format --output none --set-exit-if-changed lib test tool packages
-flutter analyze
-flutter test
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 ```
 
-`lib/src/core/*.g.dart` is written by a tool and left as it writes it. [`AGENTS.md`](AGENTS.md) says how the parts fit together.
-Files are LF, on every platform.
+The library knows a peer, an act and a row of a list. A word that only one application needs belongs to that application.
+[`AGENTS.md`](AGENTS.md) is the API header and ships in the package; keep it current in the same commit. The examples in `README.md` are
+tests. Files are LF, on every platform.
