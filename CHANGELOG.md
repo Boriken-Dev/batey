@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - `acts`: an application's acts and roles, lists that allow and deny them, and what somebody may do with one row.
 - `near` (feature `near`): announcing a program on the local network and hearing who else does, by mDNS.
+- `place` (feature `place`): where a program shares with the others of its user on the same computer: a place chosen, else one an
+  environment variable names, else the usual one.
 - `rests`: whether a person may be asked about somebody now, with a longer rest after each no.
 - `rows`: a list told once and then change by change, bounded in rows and bytes on both sides.
 

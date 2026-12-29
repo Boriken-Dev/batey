@@ -21,6 +21,8 @@ The app that was called Batey is Bohío's now: [Boriken-Dev/bohio](https://githu
 - **Asking a person** (`rests`): one question at a time about somebody, and a longer rest after each no, so nobody is worn into a yes.
 - **Announcing and finding** (`near`, a feature): a program says on the local network where it listens, and hears who else does (mDNS).
   What is heard is a place to try and proves nothing.
+- **A place on this computer** (`place`, a feature): a named pipe or a socket that only this user can open, for the programs of one
+  user to find each other: a place chosen, else one an environment variable names, as SSH agents do, else the usual one.
 - **A list that changes** (`rows`): told once and then change by change, bounded in rows and bytes on both sides.
 
 ## Installation
@@ -34,6 +36,7 @@ cargo add batey --git https://github.com/Boriken-Dev/batey
 | Feature | Default | What |
 | --- | --- | --- |
 | `near` | off | announcing on the local network and hearing who does, over `mdns-sd` |
+| `place` | off | finding another program of this user on this computer, over `coqui-transport-pipe` |
 
 ## Quick start
 
@@ -118,6 +121,7 @@ assert!(told.look([Book { id: "atlas".into(), lent: true }]).is_empty());
 | --- | --- |
 | `acts` | the application's acts and roles, lists that allow and deny them, and what somebody may do with a row |
 | `near` | announcing this program on the local network, and what is heard there (feature `near`) |
+| `place` | where a program shares with the others of its user on this computer (feature `place`) |
 | `rests` | whether a person may be asked about somebody now, and how long that one rests after a no |
 | `rows` | what to tell of a list after each look at it, and what was heard of one |
 

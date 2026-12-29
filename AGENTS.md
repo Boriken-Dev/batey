@@ -4,9 +4,10 @@ Header-file-style reference for the `batey` crate: every public item with its si
 without reading its source. It ships inside the package and is self-contained. Development documentation lives with the source at
 <https://github.com/Boriken-Dev/batey>.
 
-- Features: `near` (off by default; adds `mdns-sd`). MSRV 1.89. Dependencies: `coqui-access` and `coqui-access-acl`.
-- Nothing is re-exported at the root; the modules `acts`, `near`, `rests` and `rows` are public.
-- No `unsafe` (`forbid`). No global state, nothing logged, nothing read from the environment. Only `near` does I/O: each `Announced` and each
+- Features, off by default: `near` (adds `mdns-sd`) and `place` (adds `coqui-transport-pipe`). MSRV 1.89. Dependencies: `coqui-access` and `coqui-access-acl`.
+- Nothing is re-exported at the root; the modules `acts`, `near`, `place`, `rests` and `rows` are public.
+- No `unsafe` (`forbid`). No global state, nothing logged, nothing read from the environment but by `Place::find`, the one variable the application names.
+  Only `near` and `place` do I/O: each `Announced` and each
   `Look` has a thread and sockets of its own, which close when it is dropped.
 
 The crate knows a peer, an act and a row of a list. What the rows are, what the acts do, and the messages they cross in are the
@@ -68,6 +69,29 @@ pub const MOST: usize = 256;
 - `name` and `host` are made to fit. A name somebody else has gets a number added.
 - Listening may have the system's firewall ask the person, on Windows for each new program. A phone needs the app's help for mDNS.
 
+## A place on this computer (`batey::place`, feature `place`)
+
+```rust
+pub use coqui_transport_pipe::{Listener, PipeName, Stream};
+
+pub const fn Place::new(app: &str) -> Place                                  // Copy; no variable
+pub const fn Place::variable(self, name: &str) -> Place                      // "BOOKS_SOCK": names another place than the usual one
+pub fn Place::usual(&self, purpose: &str) -> Result<PipeName, Error>         // <app>-<purpose>-<user>, for this user
+pub fn Place::find(&self, chosen: Option<&str>, purpose: &str) -> Result<PipeName, Error>   // chosen, else the variable, else usual
+
+pub fn named(text: &str) -> Result<PipeName, Error>      // pipe://NAME, pipe:///PATH (Unix), pipe:NAME, unix:PATH, a whole path
+pub fn listen(name: &PipeName) -> Result<Listener, Error>
+pub fn knock(name: &PipeName) -> Result<Stream, Error>   // only to a program of this user
+pub fn is_ours(stream: &Stream) -> bool
+#[non_exhaustive] pub enum Error { NotRunning, NotOurs, Taken,
+    NoPlace { variable: Option<String> /* the one the text is from */, why: String }, Failed(String) }
+```
+
+- A place somebody chose, or the variable names, is the answer even where nobody listens: no other is tried, so that a program never
+  asks somebody else than it was told to. An empty text names none.
+- The system says that the other end is this user's, not which program it is: prove a key over the link, or ask a person.
+- On Unix the usual place is in `$XDG_RUNTIME_DIR`, else `$TMPDIR`.
+
 ## Asking a person (`batey::rests`)
 
 ```rust
@@ -121,6 +145,7 @@ pub const fn Heard::untold(&self) -> Option<u64>             // None until the l
 | --- | --- |
 | `acts::AclError` | the acts cannot be built, or a list cannot be read |
 | `near::Error` | the service is no service, what is announced is reached from here alone, or the network cannot be used |
+| `place::Error` | the text names no place, nobody or somebody else listens there, or it is taken |
 | `rests::Resting` | nobody is asked now |
 | `rows::TooMuch` | the other side told more than the limits hold; nothing of that message was kept |
 
