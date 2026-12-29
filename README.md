@@ -29,18 +29,11 @@ machines that do not are reached as they are.
 - `crates/batey-collection`: what the person keeps: connections, hosts, folders, profiles and what was opened, in a
   [coqui-db](https://github.com/Boriken-Dev/coqui-db) database. It works out what a connection inherits, and takes over the
   `config.toml` of an earlier Batey.
-- `providers/android`, `providers/ipmi`, `providers/proxmox`, `providers/rdp`, `providers/telnet`, `providers/vnc`: how
-  a machine without Bohío is reached, as Bohío's providers of terminals and desktops. With Bohío's own for ssh and
-  serial lines the core opens them in its own process, so no node is needed. The one for RDP opens the desktop of
-  Windows. The one for VNC also opens the console of a Dell server (iDRAC), and the one for IPMI a server's serial
-  console through its management controller. The one for Proxmox VE finds a cluster's machines and containers and opens
-  their screens and serial ports. The last two are providers of power too, which the app does not offer yet. Machines
-  are found by what they announce on the local network (Bohío's `mdns` provider) and by asking adb for its phones. They
-  are found too behind another app or node that leads to them. A search asks as a session does, and what it needs
-  besides is in the settings of a source.
-- `providers/redfish`: the servers behind a management controller that speaks Redfish: found as Bohío's discovery kind,
-  with their power and virtual media as Bohío's kinds of those. The app looks for them; power and media it does not
-  offer yet.
+- The ways to reach a machine are providers of [Bohío](https://github.com/Boriken-Dev/bohio), which the core opens in its own process,
+  so no node is needed: `bohio-ssh`, `bohio-serial`, `bohio-telnet`, `bohio-vnc` (the console of a Dell server too), `bohio-rdp`,
+  `bohio-android`, `bohio-ipmi`, `bohio-proxmox`, `bohio-redfish`, and `bohio-mdns` for what announces itself on the local network. A
+  search asks as a session does, and what it needs besides is in the settings of a source. The app does not offer power and virtual
+  media yet.
 - `crates/batey-video`: the video some machines send of their screen, such as a phone, made into pictures by the decoders of
   [cibucan](https://github.com/Boriken-Dev/cibucan). Where none of them can, the core shows the screen's pictures.
 - `crates/batey-native`: the one native file the app ships, the core and guatiao's C surface.
@@ -51,13 +44,6 @@ machines that do not are reached as they are.
   `crates/batey-core/describes` by `dart run tool/generate.dart`.
 - `app/packages/desktop_view`: a widget that shows the screen of another machine and takes the keyboard and the pointer for
   it. It knows nothing of Batey.
-
-The providers are ordinary crates of Bohío's kinds, so another program can use one without the app:
-
-```toml
-bohio-provider-rdp = { git = "https://github.com/Boriken-Dev/batey" }
-bohio-provider-vnc = { git = "https://github.com/Boriken-Dev/batey" }
-```
 
 ## Building
 

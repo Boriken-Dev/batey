@@ -7,8 +7,9 @@ A small Rust core and a Flutter app over it. The core decides and connects; the 
 - `crates/batey-core` opens every session. What happens in all of them goes into one bounded queue that the app reads with a wait;
   the core never calls the app. The app acts on a session by its number.
 - Everything that reaches a machine is a provider of [Bohío](https://github.com/Boriken-Dev/bohio)'s kinds (`bohio-api`): terminal,
-  desktop, discovery, power. A new way to reach a machine is a crate in `providers/` and one entry in
-  `crates/batey-core/src/here.rs`; the app has no code for it, since a provider describes its settings and the app draws the form.
+  desktop, discovery, power. A new way to reach a machine is a provider in Bohío's
+  repository (`bohio-rdp`, `bohio-vnc`, …) and one entry in `crates/batey-core/src/here.rs`; the app has no code for
+  it, since a provider describes its settings and the app draws the form.
 - `crates/batey-collection` is what the person keeps, in columns of a coqui-db database. It holds references to secrets, never a
   secret.
 - `crates/batey-core/describes` is the interface between core and app: Guatiao kinds and models, written from the Rust types.

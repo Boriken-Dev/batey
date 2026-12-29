@@ -16,7 +16,7 @@ use bohio_api::{
     Asked, Asker, DesktopSession, DesktopSource, Directory, ExecSource, FilesSource, Process,
     Terminal, TerminalSource, vocab,
 };
-use bohio_provider_ssh::{Ssh, SshSettings};
+use bohio_ssh::{Ssh, SshSettings};
 use guatiao::library::{Instance, Object, ProviderError};
 use guatiao::{FromValue, Map, Status, Value};
 

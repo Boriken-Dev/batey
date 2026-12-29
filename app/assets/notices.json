@@ -420,13 +420,20 @@
  {
   "packages": [
    "bohio",
+   "bohio-android",
    "bohio-api",
    "bohio-client",
+   "bohio-ipmi",
+   "bohio-mdns",
    "bohio-proto",
-   "bohio-provider-mdns",
-   "bohio-provider-serial",
-   "bohio-provider-ssh",
+   "bohio-proxmox",
+   "bohio-rdp",
+   "bohio-redfish",
+   "bohio-serial",
+   "bohio-ssh",
+   "bohio-telnet",
    "bohio-transfer",
+   "bohio-vnc",
    "bohio-x11"
   ],
   "text": "MPL-2.0\n\nhttps://github.com/Boriken-Dev/bohio"

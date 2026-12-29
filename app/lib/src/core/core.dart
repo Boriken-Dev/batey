@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:ffi';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
-import 'package:guatiao/ffi.dart' show bundledLibraryPath;
 import 'package:guatiao/guatiao.dart' show GuatiaoException, Instance, Registry;
 
 import 'collection.dart';
@@ -320,15 +318,8 @@ class NativeCore implements Core {
 /// This isolate's own way to the core.
 class _Opened {
   _Opened(Settings settings) {
-    final file = bundledLibraryPath('guatiao');
-    if (file == null) {
-      throw StateError('the app was built without its native file');
-    }
-    // It is in the program already. On Android it is inside the package, where there is no file to load.
-    _registry.registerEntry(
-      'batey',
-      DynamicLibrary.open(file).lookup('guatiao_library_entry'),
-    );
+    // The core is in the app's one native file, with guatiao.
+    _registry.registerCore();
     final key = _registry.best(BateyCore.kind.name)['key']! as String;
     _instance = _registry.create(key, settings.toDart());
     core = _instance.bind(BateyCore.kind);

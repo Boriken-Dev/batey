@@ -258,25 +258,25 @@ pub(crate) fn providers() -> MutexGuard<'static, Registry> {
     static PROVIDERS: OnceLock<Mutex<Registry>> = OnceLock::new();
     let providers = PROVIDERS.get_or_init(|| {
         let mut all = Registry::new("batey", env!("CARGO_PKG_VERSION"));
-        all.register_local("bohio-ssh", bohio_provider_ssh::library)
+        all.register_local("bohio-ssh", bohio_ssh::library)
             .expect("the ssh provider registers");
-        all.register_local("bohio-telnet", bohio_provider_telnet::library)
+        all.register_local("bohio-telnet", bohio_telnet::library)
             .expect("the telnet provider registers");
-        all.register_local("bohio-serial", bohio_provider_serial::library)
+        all.register_local("bohio-serial", bohio_serial::library)
             .expect("the serial provider registers");
-        all.register_local("bohio-ipmi", bohio_provider_ipmi::library)
+        all.register_local("bohio-ipmi", bohio_ipmi::library)
             .expect("the ipmi provider registers");
-        all.register_local("bohio-android", bohio_provider_android::library)
+        all.register_local("bohio-android", bohio_android::library)
             .expect("the android provider registers");
-        all.register_local("bohio-vnc", bohio_provider_vnc::library)
+        all.register_local("bohio-vnc", bohio_vnc::library)
             .expect("the vnc provider registers");
-        all.register_local("bohio-rdp", bohio_provider_rdp::library)
+        all.register_local("bohio-rdp", bohio_rdp::library)
             .expect("the rdp provider registers");
-        all.register_local("bohio-mdns", bohio_provider_mdns::library)
+        all.register_local("bohio-mdns", bohio_mdns::library)
             .expect("the mdns provider registers");
-        all.register_local("bohio-proxmox", bohio_provider_proxmox::library)
+        all.register_local("bohio-proxmox", bohio_proxmox::library)
             .expect("the proxmox provider registers");
-        all.register_local("bohio-redfish", bohio_provider_redfish::library)
+        all.register_local("bohio-redfish", bohio_redfish::library)
             .expect("the redfish provider registers");
         Mutex::new(all)
     });

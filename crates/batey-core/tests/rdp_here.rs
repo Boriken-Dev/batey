@@ -1,7 +1,6 @@
 //! The desktop of Windows, reached with RDP by the core itself.
 
 mod common;
-#[path = "../../../providers/rdp/tests/machine/mod.rs"]
 #[allow(dead_code)]
 mod machine;
 
