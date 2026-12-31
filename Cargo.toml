@@ -31,3 +31,6 @@ all-features = true
 missing_docs = "warn"
 missing_debug_implementations = "warn"
 unsafe_code = "forbid"
+
+[workspace]
+members = ["crates/batey-net"]
