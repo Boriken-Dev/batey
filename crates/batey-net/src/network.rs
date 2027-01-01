@@ -899,6 +899,48 @@ mod tests {
     }
 
     #[test]
+    fn a_tunnel_the_proxy_refuses_reports_the_host_and_port() {
+        use std::io::{BufRead, BufReader};
+
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("a listener");
+        let proxy = listener.local_addr().expect("its address");
+        std::thread::spawn(move || {
+            for stream in listener.incoming().flatten() {
+                let mut lines = BufReader::new(&stream).lines();
+                while lines
+                    .next()
+                    .is_some_and(|line| line.is_ok_and(|line| !line.is_empty()))
+                {}
+                let _ = (&stream).write_all(
+                    b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                );
+            }
+        });
+        let network = Network::new(&NetworkSettings {
+            proxy: ProxyChoice::Proxy(alloc::format!("http://{proxy}")),
+            ..NetworkSettings::default()
+        })
+        .expect("a network through the proxy");
+        let url = "https://server.invalid:8443/private?token=sample-secret";
+        for why in [
+            network
+                .tunnel(url)
+                .map(|_| ())
+                .expect_err("refused")
+                .to_string(),
+            network
+                .secure_tunnel(url)
+                .map(|_| ())
+                .expect_err("refused")
+                .to_string(),
+        ] {
+            assert!(why.contains("server.invalid:8443"), "{why}");
+            assert!(!why.contains("private"), "{why}");
+            assert!(!why.contains("sample-secret"), "{why}");
+        }
+    }
+
+    #[test]
     fn a_failed_handshake_reports_the_host_and_port() {
         let network = Network::new(&NetworkSettings {
             proxy: ProxyChoice::None,
